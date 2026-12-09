@@ -1,0 +1,91 @@
+@font-face {
+    font-family: 'Nexa';
+    src: url('../media/nexa.ttf');
+}
+
+body {
+    margin: 0;
+}
+
+.fondo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #000;
+  background-image:
+    radial-gradient(ellipse 25% 52% at 12% 24%, rgba(151, 76, 151, 0.72), transparent 100%),
+    radial-gradient(ellipse 32% 60% at 18% 43%, #b43f4d, transparent 100%),
+    
+    radial-gradient(ellipse 24% 48% at 66% 79%, rgba(146, 70, 146, 0.72), transparent 100%),
+    radial-gradient(ellipse 30% 55% at 74% 97%,#b43f4d, transparent 100%);
+}
+
+h1 {
+color: white;
+font-family: 'Nexa', sans-serif;
+text-align: center;
+margin: 10px 0 0;
+animation: entrada 0.8s ease-out;
+}
+
+h3 {
+color: gray;
+font-family: 'Nexa', sans-serif;
+text-align: center;
+margin: 4px 0 0;
+animation: entrada 0.8s ease-out;
+}
+
+button {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    height: 60px;
+    font-size: 16px;
+    background-color: white;
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Nexa', sans-serif;
+    cursor: pointer;
+    animation: entrada 0.8s ease-out;
+}
+
+button:active {
+    background-color: #ccc;
+}
+
+.logo {
+    display: block;
+    margin: 0 auto;
+    width: 100px;
+    animation: entrada 0.8s ease-out;
+}
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section {
+    text-align: center;
+    color: white;
+    font-family: 'Nexa', sans-serif;
+    margin-top: 20px;
+}
+
+hr.solid {
+    width: 90%;
+    border: none;
+    border-top: 1px solid gray;
+    margin: 30px auto;
+}
+
