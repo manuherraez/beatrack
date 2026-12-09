@@ -10,36 +10,31 @@
 <body>
     <header>Contact Us</header>
     <form class="contact-form" id="contact-form">
-       <label>First Name: </label>
-        <input type="text" id="name" placeholder="First Name" required>
-        <label>Last Name: </label>
-        <input type="text" id="last-name" placeholder="Last Name" required>
+       <i>First Name: </i>
+        <input type="text" id="first-name" placeholder="First Name" >
+        <i>Last Name: </i>
+        <input type="text" id="last-name" placeholder="Last Name" >
         <div class="phone-group">
-            <label for="country-code">
             <select id="country-code">
-                <option value="united-states">US</option>
-                <option value="united-kingdom">UK</option>
-                <option value="spain">Spain</option>
-            <option value="india">India</option>
-            <option value="australia">Australia</option>
-            <option value="france">France</option>
-            <option value="germany">Germany</option>
-            <option value="italy">Italy</option>
-            <option value="mexico">Mexico</option>
-            <option value="japan">Japan</option>
-            </label>
-
-        </select>
-        </label>
+                <option value="+1">US</option>
+                <option value="+44">UK</option>
+                <option value="+34">ES</option>
+                <option value="+91">IN</option>
+                <option value="+61">AU</option>
+                <option value="+33">FR</option>
+                <option value="+49">DE</option>
+                <option value="+39">IT</option>
+                <option value="+52">MX</option>
+                <option value="+81">JP</option>
+            </select>
+            <input type="tel" id="phone" placeholder="Phone number" >
         </div>
-        <label>Phone: </label>
-        <input type="tel" id="phone" placeholder="Write your phone number" required>
        
-        <label>Email: </label>
-        <input type="email" id="email" placeholder="Write your email" required>
-        <label>Message: </label>
-        <textarea  cols="30" rows="5" id="message" placeholder="Leave us message" required></textarea>
-        <input type="submit" value="Send">
+        <i>Email: </i>
+        <input type="email" id="email" placeholder="Write your email" >
+        <i>Message: </i>
+        <textarea  cols="30" rows="5" id="message" placeholder="Leave us message" ></textarea>
+        <input type="button" id="boton" value="Send">
     </form>
     
 </body>

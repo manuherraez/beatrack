@@ -8,18 +8,152 @@ body {
 }
 
 .fondo {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+  padding-top: 76px;
   background-color: #000;
-  background-image:
-    radial-gradient(ellipse 25% 52% at 12% 24%, rgba(151, 76, 151, 0.72), transparent 100%),
-    radial-gradient(ellipse 32% 60% at 18% 43%, #b43f4d, transparent 100%),
+  background-image: url('../media/fondo.webp');
+  background-size: cover;
+}
+
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 76px;
+    padding: 0 clamp(1rem, 5vw, 4rem);
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 10vh;
+    height: 10vh;
+    animation: entrada 0.8s ease-out;
+}
+
+.navbar-logo {
+    display: block;
+    width: 7vh;
+    height: 7vh;
+    animation: entrada 0.8s ease-out;
+}
+
+.review-form {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 500px;
+    height: 300px;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.72);
+    border-radius: 18px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+form input,
+form textarea {
+    padding: 0.5rem;
+    border-radius: 4px;
+    border: none;
+    width: 100%;
+    max-width: 400px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-family: 'Nexa', sans-serif;
+}
+
+.letterboxd {
+    text-decoration: none;
+    color: rgb(223, 215, 215);
+}
+
+.no-weight {
+    font-weight: normal;
+    padding-inline: 0.5rem;
+    max-width: 1100px;
     
-    radial-gradient(ellipse 24% 48% at 66% 79%, rgba(146, 70, 146, 0.72), transparent 100%),
-    radial-gradient(ellipse 30% 55% at 74% 97%,#b43f4d, transparent 100%);
+}
+
+.links {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.links a {
+    display: block;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    color: white;
+    font-family: 'Nexa', sans-serif;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.links a:hover,
+.links a[aria-current="page"] {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.links a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .fondo {
+        padding-top: 64px;
+    }
+
+    .navbar {
+        min-height: 64px;
+        padding: 0 1rem;
+    }
+
+    .navbar-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .links {
+        gap: 0.1rem;
+    }
+
+    .links a {
+        padding: 0.6rem 0.65rem;
+        font-size: 0.9rem;
+    }
+}
+
+.titulo {
+animation: entrada 0.8s ease-out;
+}
+
+.titulo-review {
+    margin-bottom: 5%;
 }
 
 h1 {
@@ -27,27 +161,31 @@ color: white;
 font-family: 'Nexa', sans-serif;
 text-align: center;
 margin: 10px 0 0;
-animation: entrada 0.8s ease-out;
 }
 
-h3 {
-color: gray;
+h4 {
+color: white;
 font-family: 'Nexa', sans-serif;
 text-align: center;
 margin: 4px 0 0;
+font-weight: normal;
 animation: entrada 0.8s ease-out;
+}
+
+.jake {
+    width: 10%;
 }
 
 button {
     display: block;
     margin: 20px auto;
     padding: 10px 20px;
-    height: 60px;
+    height: 8vh;
     font-size: 16px;
     background-color: white;
     color: #000;
     border: none;
-    border-radius: 10px;
+    border-radius: 6vh;
     font-family: 'Nexa', sans-serif;
     cursor: pointer;
     animation: entrada 0.8s ease-out;
@@ -55,13 +193,6 @@ button {
 
 button:active {
     background-color: #ccc;
-}
-
-.logo {
-    display: block;
-    margin: 0 auto;
-    width: 100px;
-    animation: entrada 0.8s ease-out;
 }
 
 @keyframes entrada {
@@ -87,5 +218,6 @@ hr.solid {
     border: none;
     border-top: 1px solid gray;
     margin: 30px auto;
+    opacity: 0.2;
 }
 
