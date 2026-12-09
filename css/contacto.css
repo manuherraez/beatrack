@@ -47,21 +47,32 @@ textarea {
     font-size: 1rem;
     resize: vertical; 
 }
-input[type="submit"] {
+input[type="button"] {
     background-color: #b43f4d;
     color: #fff;
     border: none;
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
-#phone-group {
+.phone-group {
     display: flex;
     gap: 0.5rem;
     margin-bottom: 1rem;
 }
 
-#phone-group input {
+.phone-group select,
+.phone-group input {
     margin-bottom: 0;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+
+
+.phone-group input {
     flex: 1;
+    min-width: 0;
 }
 
