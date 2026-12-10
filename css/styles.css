@@ -190,7 +190,14 @@ button {
     cursor: pointer;
     animation: entrada 0.8s ease-out;
 }
-
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.72);
+    color: white;
+    font-family: 'Nexa', sans-serif;
+    margin-top: 20px;
+}
 button:active {
     background-color: #ccc;
 }

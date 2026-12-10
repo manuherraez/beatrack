@@ -6,54 +6,87 @@
 
 body {
     font-family: 'Arial', sans-serif;
-    background-color: #f5dceb;
+    background-image: url('../media/fondo.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Keeps background still when scrolling */
     display: flex;
     flex-direction: column; 
-    justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    padding: 2rem 1rem;
+    /* min-height: 100vh;
+    padding: 2rem 1rem; */
     gap: 1.5rem; 
+    color: #fff;
 }
 
 header {
     font-size: 2rem;
     font-weight: bold;
     text-align: center;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.logo {
+    width: 80px;
+    height: auto;
 }
 
 form {
-    background-color: #fff;
+    background-color: #1e1e24;
     padding: 2rem;
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 8px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
     display: flex;
     flex-direction: column;
     width: 100%;
-    max-width: 450px; 
+    max-width: 650px; 
+    animation: formEntrance 0.6s ease-out;
 }
-input{
+
+@keyframes formEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Style for the text labels (<i> tags) */
+form i {
+    margin-bottom: 0.3rem;
+    font-style: normal; 
+    font-size: 0.9rem;
+    color: #d1d1d1;
+}
+
+input, textarea {
     margin-bottom: 1rem;
     padding: 0.75rem;
-    border: 1px solid #ccc;
+    border: 1px solid #444;
     border-radius: 5px;
     font-size: 1rem;
+    background-color: #ffffff; 
+    color: #333; 
+    outline: none;
+    transition: border-color 0.3s ease;
 }
+
+input:focus, textarea:focus {
+    border-color: #b43f4d; 
+    box-shadow: 0 0 0 3px rgba(180, 63, 77, 0.25);
+}
+
 textarea {
-    margin-bottom: 1rem;
-    padding: 0.75rem;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 1rem;
     resize: vertical; 
 }
-input[type="button"] {
-    background-color: #b43f4d;
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
+
 .phone-group {
     display: flex;
     gap: 0.5rem;
@@ -64,15 +97,66 @@ input[type="button"] {
 .phone-group input {
     margin-bottom: 0;
     padding: 0.75rem;
-    border: 1px solid #ccc;
+    border: 1px solid #444;
     border-radius: 5px;
     font-size: 1rem;
+    outline: none;
 }
 
-
+.phone-group select {
+    background-color: #ffffff;
+    color: #333;
+    cursor: pointer;
+}
 
 .phone-group input {
     flex: 1;
     min-width: 0;
 }
 
+input[type="button"] {
+    background-color:  #fff;
+    color: #000000;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+    padding: 0.6rem 1.5rem;
+    width: 150px;
+    align-self: center;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+input[type="button"]:hover {
+    background-color: #9c3541;
+}
+
+input[type="button"]:active {
+    transform: scale(0.98); 
+}
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #111111;
+    color: #888; 
+    font-family: 'Nexa', sans-serif;
+    width: 100%;
+    margin-top: auto; 
+    border-top: 1px solid #222;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    form {
+        animation: none;
+    }
+
+    input,
+    textarea,
+    input[type="button"] {
+        transition: none;
+    }
+}
