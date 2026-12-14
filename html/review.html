@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg" href="../media/logo.svg">
     <link rel="stylesheet" href="../css/styles.css">
-    <script src="../js/script.js"></script>
+    <script src="../js/script.js" defer></script>
     <title>Beatrack: Discover New Music</title>
 </head>
 
@@ -19,7 +18,7 @@
     </a>
     <ul class="links">
         <li><a href="../index.html">Home</a></li>
-        <!-- <li><a href="search.html">Search</a></li> -->
+        <li><a href="review.html">Review</a></li>
         <li><a href="../html/contacto.html">Contact</a></li>
     </ul>
 </nav>
@@ -28,16 +27,21 @@
 <h1 class="titulo-review">Review a song</h1>
 
 <div class="review-form">
-<form>
+<form id="reviewForm">
     <input type="text" placeholder="Song Title" name="songTitle" required>
     <input type="text" placeholder="Artist" name="artist" required>
     <textarea placeholder="Write your review here..." name="review" required></textarea>
-    <button class="button-submit" id="submitReview">Submit Review</button>
+    <button class="button-submit" id="submitReview" type="submit">Submit Review</button>
 </form>
 </div>
 
+<section class="recent-reviews" aria-labelledby="recentReviewsTitle">
+    <h2 id="recentReviewsTitle">Reseñas recientes</h2>
+    <div id="recentReviewsList" aria-live="polite"></div>
+</section>
+
 <!--<button onclick="location.href='html/search.html'" class="button">Get Started</button>-->
 
-<
+
 </body>
 </html>

@@ -63,6 +63,13 @@ body {
     border-radius: 18px;
 }
 
+footer {
+    text-align: center;
+    color: white;
+    font-family: 'Nexa', sans-serif;
+    margin-top: 20px;
+}
+
 form {
     display: flex;
     flex-direction: column;
@@ -190,14 +197,7 @@ button {
     cursor: pointer;
     animation: entrada 0.8s ease-out;
 }
-footer {
-    text-align: center;
-    padding: 20px;
-    background-color: rgba(0, 0, 0, 0.72);
-    color: white;
-    font-family: 'Nexa', sans-serif;
-    margin-top: 20px;
-}
+
 button:active {
     background-color: #ccc;
 }
@@ -226,5 +226,42 @@ hr.solid {
     border-top: 1px solid gray;
     margin: 30px auto;
     opacity: 0.2;
+}
+
+.recent-reviews {
+    box-sizing: border-box;
+    width: min(532px, calc(100% - 2rem));
+    margin: 1.5rem 1rem 2rem;
+    color: white;
+    font-family: 'Nexa', sans-serif;
+}
+
+.recent-reviews h2 {
+    margin: 0 0 1rem;
+    text-align: center;
+}
+
+.recent-review {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background-color: rgba(0, 0, 0, 0.72);
+}
+
+.recent-review h3,
+.recent-review p {
+    margin: 0;
+}
+
+.recent-review-artist {
+    margin-top: 0.25rem !important;
+    opacity: 0.75;
+}
+
+.recent-review-text {
+    margin-top: 0.75rem !important;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
