@@ -198,6 +198,29 @@ button {
     animation: entrada 0.8s ease-out;
 }
 
+.go-back {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+    padding: 10px 20px;
+    border-radius: 6vh;
+    background-color: white;
+    color: #000;
+    font-size: 16px;
+    font-family: 'Nexa', sans-serif;
+    text-decoration: none;
+    animation: entrada 0.8s ease-out;
+}
+
+.go-back:hover {
+    background-color: #ddd;
+}
+
+.go-back:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
 button:active {
     background-color: #ccc;
 }

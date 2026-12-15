@@ -4,6 +4,11 @@
     box-sizing: border-box;
 }
 
+@font-face {
+    font-family: 'Nexa';
+    src: url('../media/nexa.ttf');
+}
+
 body {
     font-family: 'Arial', sans-serif;
     background-image: url('../media/fondo.webp');
@@ -13,10 +18,59 @@ body {
     display: flex;
     flex-direction: column; 
     align-items: center;
+    padding-top: 76px;
     /* min-height: 100vh;
     padding: 2rem 1rem; */
     gap: 1.5rem; 
     color: #fff;
+}
+
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 76px;
+    padding: 0 clamp(1rem, 5vw, 4rem);
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(10px);
+}
+
+.navbar-logo {
+    display: block;
+    width: 7vh;
+    height: 7vh;
+}
+
+.links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+}
+
+.links a {
+    display: block;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    color: white;
+    font-family: 'Nexa', sans-serif;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.links a:hover,
+.links a[aria-current="page"] {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.links a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
 }
 
 header {
@@ -35,8 +89,29 @@ header {
     height: auto;
 }
 
+@media (max-width: 480px) {
+    .navbar {
+        min-height: 64px;
+        padding: 0 1rem;
+    }
+
+    .navbar-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .links {
+        gap: 0.1rem;
+    }
+
+    .links a {
+        padding: 0.6rem 0.65rem;
+        font-size: 0.9rem;
+    }
+}
+
 form {
-    background-color: #1e1e24;
+    background-color: rgba(30, 30, 36, 0.75);
     padding: 2rem;
     border-radius: 8px; 
     box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
