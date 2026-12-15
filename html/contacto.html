@@ -9,12 +9,22 @@
     <script src="../js/contacto.js" defer></script>
 </head>
 <body>
-  
+    <nav class="navbar">
+        <a href="../index.html">
+            <img src="../media/img/logo.svg" alt="Beatrack home" class="navbar-logo">
+        </a>
+        <ul class="links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="review.html">Review</a></li>
+            <li><a href="contacto.html" aria-current="page">Contact</a></li>
+        </ul>
+    </nav>
+
     <header>
         <img src="../media/img/logo.svg" alt="Beatrack logo" class="logo">
         <span>Contact Us</span>
     </header>
-    <a class="go-back" href="../index.html">Go Back</a>
+    <!-- contacto.js keeps the phone prefix in sync and validates these fields. -->
     <form class="contact-form" id="contact-form">
        <i>First Name: </i>
         <input type="text" id="first-name" placeholder="First Name" >
@@ -40,7 +50,10 @@
         <input type="email" id="email" placeholder="Write your email" >
         <i>Message: </i>
         <textarea  cols="30" rows="10" id="message" placeholder="Leave us message" ></textarea>
-        <input type="button" id="boton" value="Send">
+        <div class="form-actions">
+            <input type="button" id="boton" value="Send">
+            <a class="go-back" href="../index.html">Go Back</a>
+        </div>
     </form>
     <footer>
    

@@ -4,6 +4,7 @@ var countryCode = document.getElementById('country-code');
 var phone = document.getElementById('phone');
 var email = document.getElementById('email');
 var message = document.getElementById('message');
+// Track the previous prefix so changing countries preserves the entered number.
 var previousCountryCode = countryCode.value;
 
 phone.value = previousCountryCode + ' ';
@@ -25,6 +26,7 @@ countryCode.addEventListener('change', function () {
 });
 
 function validateForm(){
+    // Stop at the first missing field and let the user know what needs attention.
     if (firstName.value.length === 0) {
         alert('Please enter your first name.');
         return false;

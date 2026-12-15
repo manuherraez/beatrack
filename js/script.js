@@ -19,9 +19,9 @@ function showReviews() {
 
         for (var j = 1; j <= 5; j++) {
             if (j <= reviews[i][3]) {
-                contenidoHTML += '<img src="../media/estrella_on.png" alt="">';
+                contenidoHTML += '<img src="../media/img/estrella_on.png" alt="">';
             } else {
-                contenidoHTML += '<img src="../media/estrella_off.png" alt="">';
+                contenidoHTML += '<img src="../media/img/estrella_off.png" alt="">';
             }
         }
 
@@ -54,9 +54,9 @@ function updateRatingStars() {
     for (var i = 1; i <= 5; i++) {
         var star = document.getElementById("star" + i);
         if (i <= rating) {
-            star.setAttribute("src", "../media/estrella_on.png");
+            star.setAttribute("src", "../media/img/estrella_on.png");
         } else {
-            star.setAttribute("src", "../media/estrella_off.png");
+            star.setAttribute("src", "../media/img/estrella_off.png");
         }
     }
 }
