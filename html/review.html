@@ -10,39 +10,61 @@
 </head>
 
 
-<body class="fondo">
+<body class="fondo"> <!-- Esto incluye el fondo que consiste en una imagen -->
 
-<nav class="navbar">
+<nav class="navbar"> <!-- Barra de navegación con enlaces a otras secciones -->
     <a>
-        <img src="../media/logo.svg" alt="" class="navbar-logo">
+        <img src="../media/img/logo.svg" alt="" class="navbar-logo">
     </a>
     <ul class="links">
         <li><a href="../index.html">Home</a></li>
-        <li><a href="review.html">Review</a></li>
+        <li><a href="#">Review</a></li>
         <li><a href="../html/contacto.html">Contact</a></li>
     </ul>
 </nav>
 
-<img src="media/logo.svg" alt="Logo" class="logo">
+<!-- Logo en formato SVG porque se ve mejor -->
+<img src="../media/img/logo.svg" alt="Logo" class="logo">
 <h1 class="titulo-review">Review a song</h1>
-<a class="go-back" href="../index.html">Go Back</a>
 
+<!-- Formulario para enviar una nueva reseña -->
 <div class="review-form">
 <form id="reviewForm">
-    <input type="text" placeholder="Song Title" name="songTitle" required>
-    <input type="text" placeholder="Artist" name="artist" required>
-    <textarea placeholder="Write your review here..." name="review" required></textarea>
-    <button class="button-submit" id="submitReview" type="submit">Submit Review</button>
+    <input type="text" id="songTitle" placeholder="Song Title" name="songTitle" required>
+    <input type="text" id="artist" placeholder="Artist" name="artist" required>
+    <textarea id="review" placeholder="Write your review here..." name="review" required></textarea>
+    <div class="rating-field">
+        <p class="rating-label">Rate this song</p>
+        <!-- Sistema de calificación por estrellas -->
+        <div class="star-rating" id="starRating">
+            <input type="radio" id="rating1" name="rating" value="1" required>
+            <label for="rating1"><span class="screen-reader-text">1 star</span><img id="star1" src="../media/img/estrella_off.png" alt=""></label>
+            <input type="radio" id="rating2" name="rating" value="2">
+            <label for="rating2"><span class="screen-reader-text">2 stars</span><img id="star2" src="../media/img/estrella_off.png" alt=""></label>
+            <input type="radio" id="rating3" name="rating" value="3">
+            <label for="rating3"><span class="screen-reader-text">3 stars</span><img id="star3" src="../media/img/estrella_off.png" alt=""></label>
+            <input type="radio" id="rating4" name="rating" value="4">
+            <label for="rating4"><span class="screen-reader-text">4 stars</span><img id="star4" src="../media/img/estrella_off.png" alt=""></label>
+            <input type="radio" id="rating5" name="rating" value="5">
+            <label for="rating5"><span class="screen-reader-text">5 stars</span><img id="star5" src="../media/img/estrella_off.png" alt=""></label>
+        </div>
+    </div>
+    <!-- Botón para enviar la reseña (solo se guarda en local hasta que la pagina se recargue)-->
+    <button class="button-submit" id="submitReview" type="button">Submit Review</button>
 </form>
 </div>
 
-<section class="recent-reviews" aria-labelledby="recentReviewsTitle">
-    <h2 id="recentReviewsTitle">Reseñas recientes</h2>
-    <div id="recentReviewsList" aria-live="polite"></div>
+<!-- Listado de reseñas recientes -->
+<section class="recent-reviews">
+    <h2 id="recentReviewsTitle">Recent Reviews</h2>
+    <div id="recentReviewsList"></div>
 </section>
 
-<!--<button onclick="location.href='html/search.html'" class="button">Get Started</button>-->
-
+<!-- Pie de página -->
+<footer>
+    <p>&copy; 2026 Beatrack.</p>
+    <p>Made by Manu Herraez and Salina Shaah</p>
+</footer>
 
 </body>
 </html>

@@ -1,53 +1,99 @@
-const form = document.getElementById("reviewForm");
-const reviewsList = document.getElementById("recentReviewsList");
-const reviews = [];
+var reviewsList = document.getElementById("recentReviewsList");
+var reviews = [];
 
 function showReviews() {
-    reviewsList.textContent = "";
-
     if (reviews.length === 0) {
-        reviewsList.textContent = "Todavía no hay reseñas guardadas.";
+        reviewsList.innerHTML = "There are no reviews yet.";
         return;
     }
 
-    for (let i = reviews.length - 1; i >= 0; i--) {
-        const card = document.createElement("article");
-        card.className = "recent-review";
+    var contenidoHTML = "";
 
-        const title = document.createElement("h3");
-        title.textContent = reviews[i][0];
+    for (var i = reviews.length - 1; i >= 0; i--) {
+        contenidoHTML += '<article class="recent-review">';
+        contenidoHTML += '<h3>' + reviews[i][0] + '</h3>';
+        contenidoHTML += '<p class="recent-review-artist">' + reviews[i][1] + '</p>';
+        contenidoHTML += '<div class="recent-review-rating">';
+        contenidoHTML += '<p class="recent-review-rating-text">Rating: ' +
+            reviews[i][3] + ' out of 5</p>';
 
-        const artist = document.createElement("p");
-        artist.className = "recent-review-artist";
-        artist.textContent = reviews[i][1];
+        for (var j = 1; j <= 5; j++) {
+            if (j <= reviews[i][3]) {
+                contenidoHTML += '<img src="../media/estrella_on.png" alt="">';
+            } else {
+                contenidoHTML += '<img src="../media/estrella_off.png" alt="">';
+            }
+        }
 
-        const review = document.createElement("p");
-        review.className = "recent-review-text";
-        review.textContent = reviews[i][2];
-
-        card.appendChild(title);
-        card.appendChild(artist);
-        card.appendChild(review);
-        reviewsList.appendChild(card);
+        contenidoHTML += '</div>';
+        contenidoHTML += '<p class="recent-review-text">' + reviews[i][2] + '</p>';
+        contenidoHTML += '</article>';
     }
+
+    reviewsList.innerHTML = contenidoHTML;
 }
 
 showReviews();
 
-form.addEventListener("submit", function (event) {
-    event.preventDefault();
+function getRating() {
+    var rating = 0;
 
-    const songTitle = form.elements.songTitle.value.trim();
-    const artist = form.elements.artist.value.trim();
-    const review = form.elements.review.value.trim();
+    for (var i = 1; i <= 5; i++) {
+        var ratingInput = document.getElementById("rating" + i);
+        if (ratingInput.checked) {
+            rating = i;
+        }
+    }
 
-    if (!songTitle || !artist || !review) {
-        alert("Rellena todos los campos antes de enviar la reseña.");
+    return rating;
+}
+
+function updateRatingStars() {
+    var rating = getRating();
+
+    for (var i = 1; i <= 5; i++) {
+        var star = document.getElementById("star" + i);
+        if (i <= rating) {
+            star.setAttribute("src", "../media/estrella_on.png");
+        } else {
+            star.setAttribute("src", "../media/estrella_off.png");
+        }
+    }
+}
+
+function guardarResena() {
+    var songTitleInput = document.getElementById("songTitle");
+    var artistInput = document.getElementById("artist");
+    var reviewInput = document.getElementById("review");
+
+    var songTitle = songTitleInput.value;
+    var artist = artistInput.value;
+    var review = reviewInput.value;
+    var rating = getRating();
+
+    if (songTitle === "" || artist === "" || review === "" || rating === 0) {
+        alert("Fill in all fields before submitting the review.");
         return;
     }
 
-    reviews.push([songTitle, artist, review]);
-    form.reset();
+    reviews.push([songTitle, artist, review, rating]);
+
+    songTitleInput.value = "";
+    artistInput.value = "";
+    reviewInput.value = "";
+
+    for (var i = 1; i <= 5; i++) {
+        document.getElementById("rating" + i).checked = false;
+    }
+
+    updateRatingStars();
+
     showReviews();
-    alert("¡Gracias! Tu reseña se ha guardado.");
-});
+    alert("Thank you! Your review has been saved.");
+}
+
+document.getElementById("submitReview").onclick = guardarResena;
+
+for (var i = 1; i <= 5; i++) {
+    document.getElementById("rating" + i).onchange = updateRatingStars;
+}

@@ -1,6 +1,6 @@
 @font-face {
     font-family: 'Nexa';
-    src: url('../media/nexa.ttf');
+    src: url('../media/fonts/nexa.ttf');
 }
 
 body {
@@ -16,7 +16,7 @@ body {
   min-height: 100vh;
   padding-top: 76px;
   background-color: #000;
-  background-image: url('../media/fondo.webp');
+  background-image: url('../media/img/fondo.webp');
   background-size: cover;
 }
 
@@ -57,7 +57,7 @@ body {
 .review-form {
     border: 1px solid rgba(255, 255, 255, 0.2);
     width: 500px;
-    height: 300px;
+    min-height: 300px;
     padding: 1rem;
     background-color: rgba(0, 0, 0, 0.72);
     border-radius: 18px;
@@ -87,6 +87,61 @@ form textarea {
     background-color: rgba(255, 255, 255, 0.1);
     color: white;
     font-family: 'Nexa', sans-serif;
+}
+
+.rating-field {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 400px;
+    padding: 0.5rem;
+    border: 0;
+    color: white;
+    font-family: 'Nexa', sans-serif;
+}
+
+.rating-label {
+    margin: 0 0 0.35rem;
+}
+
+.screen-reader-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.star-rating {
+    display: flex;
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+.star-rating input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+.star-rating label {
+    cursor: pointer;
+}
+
+.star-rating input:focus-visible + label {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+.star-rating img {
+    display: block;
+    width: 32px;
+    height: 32px;
 }
 
 .letterboxd {
@@ -198,29 +253,6 @@ button {
     animation: entrada 0.8s ease-out;
 }
 
-.go-back {
-    display: block;
-    width: fit-content;
-    margin: 20px auto;
-    padding: 10px 20px;
-    border-radius: 6vh;
-    background-color: white;
-    color: #000;
-    font-size: 16px;
-    font-family: 'Nexa', sans-serif;
-    text-decoration: none;
-    animation: entrada 0.8s ease-out;
-}
-
-.go-back:hover {
-    background-color: #ddd;
-}
-
-.go-back:focus-visible {
-    outline: 2px solid white;
-    outline-offset: 3px;
-}
-
 button:active {
     background-color: #ccc;
 }
@@ -286,5 +318,20 @@ hr.solid {
     margin-top: 0.75rem !important;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+}
+
+.recent-review-rating {
+    margin-top: 0.75rem;
+}
+
+.recent-review-rating-text {
+    margin: 0 0 0.25rem !important;
+}
+
+.recent-review-rating img {
+    display: inline-block;
+    margin-right: 0.2rem;
+    width: 24px;
+    height: 24px;
 }
 

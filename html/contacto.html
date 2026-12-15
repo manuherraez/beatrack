@@ -4,46 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacto</title>
-    <link rel="icon" type="image/svg" href="../media/logo.svg">
+    <link rel="icon" type="image/svg" href="../media/img/logo.svg">
     <link rel="stylesheet" href="../css/contacto.css">
     <script src="../js/contacto.js" defer></script>
 </head>
 <body>
-
-    <nav class="navbar">
-        <a href="../index.html" aria-label="Beatrack home">
-            <img src="../media/logo.svg" alt="" class="navbar-logo">
-        </a>
-        <ul class="links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="review.html">Review</a></li>
-            <li><a href="contacto.html" aria-current="page">Contact</a></li>
-        </ul>
-    </nav>
-
+  
     <header>
-        <img src="../media/logo.png" alt="Beatrack logo" class="logo">
+        <img src="../media/img/logo.svg" alt="Beatrack logo" class="logo">
         <span>Contact Us</span>
     </header>
+    <a class="go-back" href="../index.html">Go Back</a>
     <form class="contact-form" id="contact-form">
        <i>First Name: </i>
         <input type="text" id="first-name" placeholder="First Name" >
         <i>Last Name: </i>
         <input type="text" id="last-name" placeholder="Last Name" >
         <div class="phone-group">
-            <select id="country-code" required>
-                <option value="+1">US (+1)</option>
-                <option value="+44">UK (+44)</option>
-                <option value="+34">ES (+34)</option>
-                <option value="+91">IN (+91)</option>
-                <option value="+61">AU (+61)</option>
-                <option value="+33">FR (+33)</option>
-                <option value="+49">DE (+49)</option>
-                <option value="+39">IT (+39)</option>
-                <option value="+52">MX (+52)</option>
-                <option value="+81">JP (+81)</option>
+            <select id="country-code">
+                <option value="+1">US</option>
+                <option value="+44">UK</option>
+                <option value="+34">ES</option>
+                <option value="+91">IN</option>
+                <option value="+61">AU</option>
+                <option value="+33">FR</option>
+                <option value="+49">DE</option>
+                <option value="+39">IT</option>
+                <option value="+52">MX</option>
+                <option value="+81">JP</option>
             </select>
-            <input type="tel" id="phone" placeholder="Phone number" required>
+            <input type="tel" id="phone" placeholder="Phone number" >
         </div>
        
         <i>Email: </i>
